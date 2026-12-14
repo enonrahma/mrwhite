@@ -31,23 +31,12 @@ details{margin-top:10px;font-size:14px}
 <div id="res" hidden></div>
 <div class="mut">Lepas jari = peran tersembunyi lagi.</div></div>
 
-<div class="card"><h2>Host: buat game baru</h2>
-<div class="row"><div><label>Jumlah pemain</label><input id="n" type="number" value="6" min="4" max="30"></div>
-<div><label>Undercover</label><input id="u" type="number" value="1" min="0"></div>
-<div><label>Mr White</label><input id="w" type="number" value="1" min="0"></div></div>
-<label>Pasangan kata</label><select id="pair"></select>
-<div class="err" id="herr"></div>
-<button id="mk">Buat kode game</button>
-<div id="out" hidden><p class="mut">Bagikan kode ini ke semua pemain:</p><div class="code" id="gc"></div>
-<details><summary>Cek host (spoiler: semua peran)</summary><div id="all"></div></details></div></div>
 </main>
 <script>
 var P=[["Kopi","Teh"],["Bakso","Mie ayam"],["Motor","Sepeda"],["Pantai","Kolam renang"],["Guru","Dosen"],["Emas","Perak"],["Sate","Kebab"],["Hujan","Banjir"]];
 var K=["2UA6","JDPE","68RQ","WBWV","A6KV","UGK6","4FYG","3R5G","XD3M","SHZT","X7EC","DE52","X43N","CSSJ","38HK","5TUD","TRQ5","4Y97","JY7V","UA66","4NK8","A76V","8PF3","A5C9","F8KN","56XC","P5JV","D246","P2JW","FBMH","B7ZV","PAJC","6T2T","HKZ8","XAW8"];
 var $=function(i){return document.getElementById(i)};
-var sel=$("pair");sel.innerHTML='<option value="-1">Acak</option>'+P.map(function(p,i){return'<option value="'+i+'">'+p[0]+' / '+p[1]+'</option>'}).join("");
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function enc(c){var x=((((c.n-4)*16+c.u)*4+c.w)*8+c.p)*3600+c.seed;return x.toString(36).toUpperCase().padStart(5,"0")}
 function parse(s){s=s.trim().toLowerCase();if(!/^[0-9a-z]{5}$/.test(s))return null;var x=parseInt(s,36),c={};
 c.seed=x%3600;x=Math.floor(x/3600);c.p=x%8;x=Math.floor(x/8);c.w=x%4;x=Math.floor(x/4);c.u=x%16;x=Math.floor(x/16);c.n=x+4;
 if(c.n>35||c.p>=P.length||c.u+c.w>c.n-2)return null;return c}
@@ -65,13 +54,5 @@ show(c,roles(c)[s-1])}
 var h=$("hold");h.addEventListener("pointerdown",reveal);
 ["pointerup","pointerleave","pointercancel"].forEach(function(t){window.addEventListener(t,hide)});
 h.addEventListener("contextmenu",function(e){e.preventDefault()});
-$("mk").onclick=function(){var n=+$("n").value,u=+$("u").value,w=+$("w").value,p=+sel.value,e=$("herr");e.textContent="";
-if(!(n>=4&&n<=35)||!(u>=0&&u<=15)||!(w>=0&&w<=3)||u+w>n-2){e.textContent="Syarat: pemain 4–35, undercover 0–15, Mr White 0–3, dan sisa warga minimal 2.";return}
-if(p<0)p=Math.floor(Math.random()*P.length);
-var c={n:n,u:u,w:w,p:p,seed:Math.floor(Math.random()*3600)},code=enc(c);
-$("gc").textContent=code;$("out").hidden=false;
-$("all").innerHTML=roles(c).map(function(r,i){return"Kartu "+K[i]+": "+(r=="w"?"Mr White":r=="u"?"Undercover":"Warga")}).join("<br>");
-try{history.replaceState(null,"","#"+code)}catch(x){}
-$("code").value=code};
 var hs=location.hash.slice(1);if(hs)$("code").value=hs;
 </script></body></html>
