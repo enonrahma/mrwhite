@@ -15,6 +15,7 @@ label{display:block;font-size:14px;margin:8px 0 3px}
 input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .row{display:flex;gap:8px}.row>*{flex:1}
 button{width:100%;padding:12px;margin-top:12px;font-size:16px;border:0;border-radius:10px;background:var(--ac);color:var(--acfg);font-weight:600}
+.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
 #hold{padding:28px 12px;user-select:none;-webkit-user-select:none;touch-action:none}
 #res{text-align:center;padding:22px 8px}#res b{font-size:28px;display:block}
 .err{color:#c0392b;font-size:14px;min-height:18px}.mut{font-size:14px;opacity:.75}
@@ -39,7 +40,7 @@ details{margin-top:10px;font-size:14px}
 <div class="err" id="herr"></div>
 <button id="mk">Buat kode game</button>
 <div id="out" hidden><p class="mut">Bagikan kode ini ke semua pemain:</p><div class="code" id="gc"></div>
-<details><summary>Cek host (spoiler: semua peran)</summary><div id="all"></div></details></div></div>
+<details><summary>Cek host (spoiler: semua peran)</summary><div id="all"></div></details></div><button id="exit" class="sec">Keluar dari mode host</button></div>
 <details id="hg" class="mut"><summary>Masuk sebagai host</summary>
 <input id="pw" type="password" placeholder="Password host" autocapitalize="off" autocomplete="off">
 <div class="err" id="perr"></div><button id="unlock">Buka</button></details>
@@ -83,4 +84,7 @@ function openHost(){$("hostwrap").hidden=false;$("hg").hidden=true}
 $("unlock").onclick=function(){var e=$("perr");e.textContent="";if(!window.crypto||!crypto.subtle){e.textContent="Browser tidak mendukung (butuh HTTPS).";return}
 sha($("pw").value.trim()).then(function(h){if(h===HASH){try{sessionStorage.setItem("hk","1")}catch(x){}openHost()}else e.textContent="Password salah."})};
 try{if(sessionStorage.getItem("hk")==="1")openHost()}catch(x){}
+$("exit").onclick=function(){try{sessionStorage.removeItem("hk")}catch(x){}
+$("hostwrap").hidden=true;$("out").hidden=true;$("all").innerHTML="";$("gc").textContent="";
+$("pw").value="";$("perr").textContent="";$("hg").hidden=false;$("hg").open=false;window.scrollTo(0,0)};
 </script></body></html>
