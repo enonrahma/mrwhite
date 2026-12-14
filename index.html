@@ -77,7 +77,7 @@ $("all").innerHTML=roles(c).map(function(r,i){return"Kartu "+K[i]+": "+(r=="w"?"
 try{history.replaceState(null,"","#"+code)}catch(x){}
 $("code").value=code};
 var hs=location.hash.slice(1);if(hs)$("code").value=hs;
-var HASH="b37c01faba21c71c514040e38884a242faa3c1ac87e5ce231168eaa05fc3fc32";
+var HASH="3335d911b7e48f606f2afd338f81a0e292494a4291090fa2dd3c2e2daf9e4867";
 function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
 function openHost(){$("hostwrap").hidden=false;$("hg").hidden=true}
 $("unlock").onclick=function(){var e=$("perr");e.textContent="";if(!window.crypto||!crypto.subtle){e.textContent="Browser tidak mendukung (butuh HTTPS).";return}
