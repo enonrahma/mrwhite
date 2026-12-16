@@ -31,6 +31,7 @@ details{margin-top:10px;font-size:14px}
 <label data-i="lkey"></label><input id="seat" maxlength="4" autocapitalize="characters" autocomplete="off" data-ph="phKey">
 <div class="err" id="err"></div>
 <button id="hold" data-i="hold"></button><div id="res" hidden></div><div class="mut" data-i="rel"></div></div>
+<details id="stat" class="card"><summary data-i="stat"></summary><div id="sc" class="mut"></div><button id="rf" class="sec" data-i="rf"></button></details>
 <div class="card" id="hostwrap" hidden><h2 data-i="ho"></h2>
 <div class="row"><div><label data-i="ln"></label><input id="n" type="number" value="6" min="4" max="35"></div><div><label>Undercover</label><input id="u" type="number" value="1" min="0"></div><div><label>Mr White</label><input id="w" type="number" value="1" min="0"></div></div>
 <label data-i="lp"></label><select id="pair"></select>
@@ -38,7 +39,7 @@ details{margin-top:10px;font-size:14px}
 <div class="err" id="herr"></div><button id="mk" data-i="mk"></button>
 <div id="out" hidden><p class="mut" data-i="active"></p><div class="code" id="gc"></div>
 <button id="cp" class="sec" data-i="cpc"></button><button id="cl" class="sec" data-i="cpl"></button>
-<details open><summary data-i="sum"></summary><div id="all"></div></details></div>
+<details open><summary data-i="sum"></summary><div id="all"></div><div class="mut" id="sy"></div></details></div>
 <button id="exit" class="sec" data-i="exit"></button></div>
 <details id="hg" class="mut"><summary data-i="gate"></summary><input id="pw" type="password" data-ph="phPw" autocapitalize="off" autocomplete="off"><div class="err" id="perr"></div><button id="unlock" data-i="unl"></button></details>
 </main><script>
@@ -46,11 +47,11 @@ var DB="https://undercover-240d6-default-rtdb.asia-southeast1.firebasedatabase.a
 var K=["2UA6","JDPE","68RQ","WBWV","A6KV","UGK6","4FYG","3R5G","XD3M","SHZT","X7EC","DE52","X43N","CSSJ","38HK","5TUD","TRQ5","4Y97","JY7V","UA66","4NK8","A76V","8PF3","A5C9","F8KN","56XC","P5JV","D246","P2JW","FBMH","B7ZV","PAJC","6T2T","HKZ8","XAW8"];
 var P=[["Kopi","Teh"],["Bakso","Mie ayam"],["Motor","Sepeda"],["Pantai","Kolam renang"],["Guru","Dosen"],["Emas","Perak"],["Sate","Kebab"],["Hujan","Banjir"]];
 var $=function(i){return document.getElementById(i)},ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}return null};
-var T={id:{title:"Pembagi Peran",pl:"Pemain: lihat peran",lcode:"Kode game (dari host)",lkey:"Kunci kartu kamu (4 karakter di belakang kartu)",phCode:"contoh: AB1C",phKey:"contoh: AB12",hold:"Tahan untuk melihat peran",rel:"Lepas jari = peran tersembunyi lagi.",ho:"Host: buat game baru",ln:"Jumlah pemain",lp:"Pasangan kata",rand:"Acak",cust:"Kata sendiri…",lkw:"Kata warga",lku:"Kata undercover",mk:"Buat game baru (kode baru)",active:"Kode game aktif (tetap sama sampai Anda membuat game baru):",cpc:"Salin kode",cpl:"Salin link",cpd:"Tersalin",sum:"Catatan host (spoiler: semua peran)",exit:"Keluar dari mode host",gate:"Masuk sebagai host",phPw:"Password host",unl:"Buka",
+var T={id:{title:"Pembagi Peran",pl:"Pemain: lihat peran",lcode:"Kode game (dari host)",lkey:"Kunci kartu kamu (4 karakter di belakang kartu)",phCode:"contoh: AB1C",phKey:"contoh: AB12",hold:"Tahan untuk melihat peran",rel:"Lepas jari = peran tersembunyi lagi.",ho:"Host: buat game baru",ln:"Jumlah pemain",lp:"Pasangan kata",rand:"Acak",cust:"Kata sendiri…",lkw:"Kata warga",lku:"Kata undercover",mk:"Buat game baru (kode baru)",active:"Kode game aktif (tetap sama sampai Anda membuat game baru):",cpc:"Salin kode",cpl:"Salin link",cpd:"Tersalin",sum:"Catatan host (spoiler: semua peran)",exit:"Keluar dari mode host",gate:"Masuk sebagai host",phPw:"Password host",unl:"Buka",stat:"Sisa pemain",rf:"Segarkan",upd:"Diperbarui",syOk:"Tersinkron ke pemain.",syFail:"Gagal sinkron ke pemain: perbarui Firebase Rules.",
 eCode:"Kode game tidak valid.",eKey:"Kunci kartu tidak dikenal.",eUnused:"Kartu ini tidak dipakai di game ini.",eNet:"Gagal menghubungi server. Cek internet.",eRules:"Syarat: pemain 4–35, undercover 0–15, Mr White 0–3, dan sisa warga minimal 2.",eWords:"Kata warga dan undercover harus terisi, berbeda, dan tanpa tanda |.",eOff:"Server tidak terjangkau atau Rules belum benar: memakai kode offline (lebih panjang).",ePw:"Password salah.",eHttps:"Browser tidak mendukung (butuh HTTPS).",
 pos:"Posisi kamu: ",civ:"Warga",und:"Undercover",mrw:"Kamu adalah Mr White",noword:"Kamu tidak punya kata.",yw:"Kata kamu",
 words:"Kata",name:"Nama",out:"Gugur",back:"Kembali",left:"Sisa",guess:"Mr White menebak kata warga dengan benar",rs:"Reset catatan",st_go:"Permainan berlanjut.",st_c:"Warga menang.",st_i:"Penyusup menang (undercover + Mr White ≥ warga).",st_w:"Mr White menang (tebakan benar).",rule:"Aturan (asumsi, sesuaikan dengan aturan Anda): warga menang bila semua penyusup gugur; penyusup menang bila jumlahnya ≥ warga yang hidup."},
-en:{title:"Role Dealer",pl:"Player: see your role",lcode:"Game code (from host)",lkey:"Your card key (4 characters on the back of the card)",phCode:"e.g. AB1C",phKey:"e.g. AB12",hold:"Hold to see your role",rel:"Release = role hidden again.",ho:"Host: new game",ln:"Players",lp:"Word pair",rand:"Random",cust:"Custom words…",lkw:"Civilian word",lku:"Undercover word",mk:"New game (new code)",active:"Active game code (stays the same until you start a new game):",cpc:"Copy code",cpl:"Copy link",cpd:"Copied",sum:"Host notes (spoiler: all roles)",exit:"Exit host mode",gate:"Enter host mode",phPw:"Host password",unl:"Open",
+en:{title:"Role Dealer",pl:"Player: see your role",lcode:"Game code (from host)",lkey:"Your card key (4 characters on the back of the card)",phCode:"e.g. AB1C",phKey:"e.g. AB12",hold:"Hold to see your role",rel:"Release = role hidden again.",ho:"Host: new game",ln:"Players",lp:"Word pair",rand:"Random",cust:"Custom words…",lkw:"Civilian word",lku:"Undercover word",mk:"New game (new code)",active:"Active game code (stays the same until you start a new game):",cpc:"Copy code",cpl:"Copy link",cpd:"Copied",sum:"Host notes (spoiler: all roles)",exit:"Exit host mode",gate:"Enter host mode",phPw:"Host password",unl:"Open",stat:"Players left",rf:"Refresh",upd:"Updated",syOk:"Synced to players.",syFail:"Sync to players failed: update Firebase Rules.",
 eCode:"Invalid game code.",eKey:"Unknown card key.",eUnused:"This card isn't used in this game.",eNet:"Couldn't reach the server. Check your connection.",eRules:"Rules: players 4–35, undercover 0–15, Mr White 0–3, at least 2 civilians left.",eWords:"Civilian and undercover words must be filled, different, and without the | sign.",eOff:"Server unreachable or Rules not set: using a longer offline code.",ePw:"Wrong password.",eHttps:"Browser not supported (needs HTTPS).",
 pos:"Your position: ",civ:"Civilian",und:"Undercover",mrw:"You are Mr White",noword:"You have no word.",yw:"Your word",
 words:"Words",name:"Name",out:"Out",back:"Undo",left:"Left",guess:"Mr White guessed the civilian word correctly",rs:"Reset notes",st_go:"Game continues.",st_c:"Civilians win.",st_i:"Infiltrators win (undercover + Mr White ≥ civilians).",st_w:"Mr White wins (correct guess).",rule:"Rules (an assumption, adjust to your house rules): civilians win when all infiltrators are out; infiltrators win when they equal or outnumber living civilians."}};
@@ -108,12 +109,23 @@ h+='<div class="tr'+(out?" out":"")+'"><b>'+K[i]+'</b><input data-nm="'+i+'" val
 var st=s.g?"st_w":a.u+a.w==0?"st_c":a.u+a.w>=a.c?"st_i":"st_go";
 $("all").innerHTML="<div>"+t("words")+": "+esc(w[0])+" / "+esc(w[1])+"</div><div class='mut'>"+t("left")+": "+t("civ")+" "+a.c+"/"+tot.c+" · Undercover "+a.u+"/"+tot.u+" · Mr White "+a.w+"/"+tot.w+"</div>"
 +(c.w>0?"<label><input type='checkbox' id='gg' style='width:auto'"+(s.g?" checked":"")+"> "+t("guess")+"</label>":"")
-+"<div class='st'>"+t(st)+"</div>"+h+"<button id='rs' class='sec'>"+t("rs")+"</button><div class='mut'>"+t("rule")+"</div>"}
++"<div class='st'>"+t(st)+"</div>"+h+"<button id='rs' class='sec'>"+t("rs")+"</button><div class='mut'>"+t("rule")+"</div>";sync(a)}
 function sv(s){ls(stKey(),JSON.stringify(s))}
 $("all").onclick=function(e){var b=e.target.closest("button");if(!b||!cur)return;
 if(b.dataset.t!=null){var s=ld(),o=s.o||[],i=+b.dataset.t,j=o.indexOf(i);if(j<0)o.push(i);else o.splice(j,1);s.o=o;sv(s)}else if(b.id=="rs")sv({});else return;renderTrack()};
 $("all").oninput=function(e){if(e.target.dataset.nm==null)return;var s=ld();s.n=s.n||{};s.n[e.target.dataset.nm]=e.target.value;sv(s)};
 $("all").onchange=function(e){if(e.target.id=="gg"){var s=ld();s.g=e.target.checked;sv(s);renderTrack()}};
+function sync(a){if(!/^[0-9A-Z]{4}$/.test(cur.code))return;var el=$("sy");
+fetch(DB+"/games/"+cur.code+"/state.json",{method:"PUT",body:JSON.stringify({c:a.c,u:a.u,w:a.w,ts:Date.now()})}).then(function(r){el.textContent=t(r.ok?"syOk":"syFail")}).catch(function(){el.textContent=t("syFail")})}
+function loadStat(){var el=$("sc");el.textContent="…";
+getCfg($("code").value).then(function(c){if(!c){el.textContent=t("eCode");return}
+var code=$("code").value.trim().toUpperCase(),tot={c:0,u:0,w:0};roles(c).forEach(function(x){tot[x]++});
+function go(s){s=s||{};var a={c:s.c==null?tot.c:s.c,u:s.u==null?tot.u:s.u,w:s.w==null?tot.w:s.w};
+el.innerHTML=t("left")+": "+t("civ")+" "+a.c+"/"+tot.c+" · Undercover "+a.u+"/"+tot.u+(tot.w?" · Mr White "+a.w+"/"+tot.w:"")+(s.ts?"<br>"+t("upd")+" "+new Date(s.ts).toLocaleTimeString():"")}
+if(/^[0-9A-Z]{4}$/.test(code))return fetch(DB+"/games/"+code+"/state.json").then(function(r){return r.json()}).then(go);
+go(null)}).catch(function(){el.textContent=t("eNet")})}
+$("stat").addEventListener("toggle",function(){if($("stat").open)loadStat()});
+$("rf").onclick=loadStat;
 function renderGame(code){getCfg(code).then(function(c){if(!c)return;$("gc").textContent=code;$("out").hidden=false;cur={c:c,code:code};renderTrack();
 try{history.replaceState(null,"","#"+code)}catch(x){}
 $("code").value=code})}
