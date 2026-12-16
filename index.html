@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Pembagi Peran Undercover</title>
-<meta name="claude:search" content="Pembagi peran untuk permainan Mr White dan Undercover. Satu QR dipakai semua pemain: masukkan kode game dan nomor kursi, lalu tahan tombol untuk melihat peran dan kata rahasia. Host membuat kode game baru tiap ronde.">
+<html lang="id"><head><meta charset="utf-8"><title>Role Dealer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#faf8f3;--fg:#1d1b16;--card:#fff;--line:#ddd6c5;--ac:#8a6a00;--acfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -21,54 +20,66 @@ button{width:100%;padding:12px;margin-top:12px;font-size:16px;border:0;border-ra
 .err{color:#c0392b;font-size:14px;min-height:18px}.mut{font-size:14px;opacity:.75}
 .code{font-size:26px;font-weight:700;letter-spacing:1px;text-align:center;word-break:break-all}
 details{margin-top:10px;font-size:14px}
+#bar{display:flex;justify-content:flex-end;gap:6px}#bar button{width:auto;margin:0;padding:6px 12px}
+.tr{display:flex;gap:6px;align-items:center;margin:4px 0}.tr input{flex:1;min-width:0;padding:6px}.tr button{width:auto;margin:0;padding:6px 10px}.tr.out{opacity:.45}
+.st{font-weight:700;padding:8px;border:1px solid var(--line);border-radius:8px;margin:8px 0}
 </style></head><body><main>
-<h1>Pembagi Peran</h1><div class="mut">Mr White &amp; Undercover</div>
-
-<div class="card"><h2>Pemain: lihat peran</h2>
-<label>Kode game (dari host)</label><input id="code" placeholder="5 karakter, contoh: AB12C" autocapitalize="off">
-<label>Kunci kartu kamu (4 karakter di belakang kartu)</label><input id="seat" type="text" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="contoh: AB12">
+<div id="bar"><button id="lg" class="sec"></button><button id="th" class="sec"></button></div>
+<h1 data-i="title"></h1><div class="mut">Mr White &amp; Undercover</div>
+<div class="card"><h2 data-i="pl"></h2>
+<label data-i="lcode"></label><input id="code" data-ph="phCode" autocapitalize="off">
+<label data-i="lkey"></label><input id="seat" maxlength="4" autocapitalize="characters" autocomplete="off" data-ph="phKey">
 <div class="err" id="err"></div>
-<button id="hold">Tahan untuk melihat peran</button>
-<div id="res" hidden></div>
-<div class="mut">Lepas jari = peran tersembunyi lagi.</div></div>
-
-<div class="card" id="hostwrap" hidden><h2>Host: buat game baru</h2>
-<div class="row"><div><label>Jumlah pemain</label><input id="n" type="number" value="6" min="4" max="30"></div>
-<div><label>Undercover</label><input id="u" type="number" value="1" min="0"></div>
-<div><label>Mr White</label><input id="w" type="number" value="1" min="0"></div></div>
-<label>Pasangan kata</label><select id="pair"></select>
-<div id="cw" hidden><div class="row"><div><label>Kata warga</label><input id="kw" maxlength="24"></div><div><label>Kata undercover</label><input id="ku" maxlength="24"></div></div><div class="mut">Kata sendiri membuat kode lebih panjang: pakai tombol Salin.</div></div>
-<div class="err" id="herr"></div>
-<button id="mk">Buat game baru (kode baru)</button>
-<div id="out" hidden><p class="mut">Kode game aktif (tetap sama sampai Anda membuat game baru):</p><div class="code" id="gc"></div><button id="cp" class="sec">Salin kode</button><button id="cl" class="sec">Salin link</button>
-<details><summary>Cek host (spoiler: semua peran)</summary><div id="all"></div></details></div><button id="exit" class="sec">Keluar dari mode host</button></div>
-<details id="hg" class="mut"><summary>Masuk sebagai host</summary>
-<input id="pw" type="password" placeholder="Password host" autocapitalize="off" autocomplete="off">
-<div class="err" id="perr"></div><button id="unlock">Buka</button></details>
-</main>
-<script>
-var P=[["Kopi","Teh"],["Bakso","Mie ayam"],["Motor","Sepeda"],["Pantai","Kolam renang"],["Guru","Dosen"],["Emas","Perak"],["Sate","Kebab"],["Hujan","Banjir"]];
-var DB="https://undercover-240d6-default-rtdb.asia-southeast1.firebasedatabase.app";
+<button id="hold" data-i="hold"></button><div id="res" hidden></div><div class="mut" data-i="rel"></div></div>
+<div class="card" id="hostwrap" hidden><h2 data-i="ho"></h2>
+<div class="row"><div><label data-i="ln"></label><input id="n" type="number" value="6" min="4" max="35"></div><div><label>Undercover</label><input id="u" type="number" value="1" min="0"></div><div><label>Mr White</label><input id="w" type="number" value="1" min="0"></div></div>
+<label data-i="lp"></label><select id="pair"></select>
+<div id="cw" hidden><div class="row"><div><label data-i="lkw"></label><input id="kw" maxlength="24"></div><div><label data-i="lku"></label><input id="ku" maxlength="24"></div></div></div>
+<div class="err" id="herr"></div><button id="mk" data-i="mk"></button>
+<div id="out" hidden><p class="mut" data-i="active"></p><div class="code" id="gc"></div>
+<button id="cp" class="sec" data-i="cpc"></button><button id="cl" class="sec" data-i="cpl"></button>
+<details open><summary data-i="sum"></summary><div id="all"></div></details></div>
+<button id="exit" class="sec" data-i="exit"></button></div>
+<details id="hg" class="mut"><summary data-i="gate"></summary><input id="pw" type="password" data-ph="phPw" autocapitalize="off" autocomplete="off"><div class="err" id="perr"></div><button id="unlock" data-i="unl"></button></details>
+</main><script>
+var DB="https://undercover-240d6-default-rtdb.asia-southeast1.firebasedatabase.app",HASH="3335d911b7e48f606f2afd338f81a0e292494a4291090fa2dd3c2e2daf9e4867";
 var K=["2UA6","JDPE","68RQ","WBWV","A6KV","UGK6","4FYG","3R5G","XD3M","SHZT","X7EC","DE52","X43N","CSSJ","38HK","5TUD","TRQ5","4Y97","JY7V","UA66","4NK8","A76V","8PF3","A5C9","F8KN","56XC","P5JV","D246","P2JW","FBMH","B7ZV","PAJC","6T2T","HKZ8","XAW8"];
-var $=function(i){return document.getElementById(i)};
-var sel=$("pair");sel.innerHTML='<option value="-1">Acak</option>'+P.map(function(p,i){return'<option value="'+i+'">'+p[0]+' / '+p[1]+'</option>'}).join("")+'<option value="custom">Kata sendiri…</option>';
+var P=[["Kopi","Teh"],["Bakso","Mie ayam"],["Motor","Sepeda"],["Pantai","Kolam renang"],["Guru","Dosen"],["Emas","Perak"],["Sate","Kebab"],["Hujan","Banjir"]];
+var $=function(i){return document.getElementById(i)},ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}return null};
+var T={id:{title:"Pembagi Peran",pl:"Pemain: lihat peran",lcode:"Kode game (dari host)",lkey:"Kunci kartu kamu (4 karakter di belakang kartu)",phCode:"contoh: AB1C",phKey:"contoh: AB12",hold:"Tahan untuk melihat peran",rel:"Lepas jari = peran tersembunyi lagi.",ho:"Host: buat game baru",ln:"Jumlah pemain",lp:"Pasangan kata",rand:"Acak",cust:"Kata sendiri…",lkw:"Kata warga",lku:"Kata undercover",mk:"Buat game baru (kode baru)",active:"Kode game aktif (tetap sama sampai Anda membuat game baru):",cpc:"Salin kode",cpl:"Salin link",cpd:"Tersalin",sum:"Catatan host (spoiler: semua peran)",exit:"Keluar dari mode host",gate:"Masuk sebagai host",phPw:"Password host",unl:"Buka",
+eCode:"Kode game tidak valid.",eKey:"Kunci kartu tidak dikenal.",eUnused:"Kartu ini tidak dipakai di game ini.",eNet:"Gagal menghubungi server. Cek internet.",eRules:"Syarat: pemain 4–35, undercover 0–15, Mr White 0–3, dan sisa warga minimal 2.",eWords:"Kata warga dan undercover harus terisi, berbeda, dan tanpa tanda |.",eOff:"Server tidak terjangkau atau Rules belum benar: memakai kode offline (lebih panjang).",ePw:"Password salah.",eHttps:"Browser tidak mendukung (butuh HTTPS).",
+pos:"Posisi kamu: ",civ:"Warga",und:"Undercover",mrw:"Kamu adalah Mr White",noword:"Kamu tidak punya kata.",yw:"Kata kamu",
+words:"Kata",name:"Nama",out:"Gugur",back:"Kembali",left:"Sisa",guess:"Mr White menebak kata warga dengan benar",rs:"Reset catatan",st_go:"Permainan berlanjut.",st_c:"Warga menang.",st_i:"Penyusup menang (undercover + Mr White ≥ warga).",st_w:"Mr White menang (tebakan benar).",rule:"Aturan (asumsi, sesuaikan dengan aturan Anda): warga menang bila semua penyusup gugur; penyusup menang bila jumlahnya ≥ warga yang hidup."},
+en:{title:"Role Dealer",pl:"Player: see your role",lcode:"Game code (from host)",lkey:"Your card key (4 characters on the back of the card)",phCode:"e.g. AB1C",phKey:"e.g. AB12",hold:"Hold to see your role",rel:"Release = role hidden again.",ho:"Host: new game",ln:"Players",lp:"Word pair",rand:"Random",cust:"Custom words…",lkw:"Civilian word",lku:"Undercover word",mk:"New game (new code)",active:"Active game code (stays the same until you start a new game):",cpc:"Copy code",cpl:"Copy link",cpd:"Copied",sum:"Host notes (spoiler: all roles)",exit:"Exit host mode",gate:"Enter host mode",phPw:"Host password",unl:"Open",
+eCode:"Invalid game code.",eKey:"Unknown card key.",eUnused:"This card isn't used in this game.",eNet:"Couldn't reach the server. Check your connection.",eRules:"Rules: players 4–35, undercover 0–15, Mr White 0–3, at least 2 civilians left.",eWords:"Civilian and undercover words must be filled, different, and without the | sign.",eOff:"Server unreachable or Rules not set: using a longer offline code.",ePw:"Wrong password.",eHttps:"Browser not supported (needs HTTPS).",
+pos:"Your position: ",civ:"Civilian",und:"Undercover",mrw:"You are Mr White",noword:"You have no word.",yw:"Your word",
+words:"Words",name:"Name",out:"Out",back:"Undo",left:"Left",guess:"Mr White guessed the civilian word correctly",rs:"Reset notes",st_go:"Game continues.",st_c:"Civilians win.",st_i:"Infiltrators win (undercover + Mr White ≥ civilians).",st_w:"Mr White wins (correct guess).",rule:"Rules (an assumption, adjust to your house rules): civilians win when all infiltrators are out; infiltrators win when they equal or outnumber living civilians."}};
+var L=ls("lang")||((navigator.language||"").slice(0,2)=="id"?"id":"en"),cur=null,holding=false,cache={};
+function t(k){return T[L][k]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return"&#"+m.charCodeAt(0)+";"})}
+var sel=$("pair");
+function applyLang(){document.documentElement.lang=L;
+Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t(e.dataset.i)});
+Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"),function(e){e.placeholder=t(e.dataset.ph)});
+document.title=t("title");$("lg").textContent=L=="id"?"EN":"ID";
+var v=sel.value||"-1";sel.innerHTML='<option value="-1">'+t("rand")+'</option>'+P.map(function(p,i){return'<option value="'+i+'">'+p[0]+' / '+p[1]+'</option>'}).join("")+'<option value="custom">'+t("cust")+'</option>';sel.value=v;
+renderTrack()}
+$("lg").onclick=function(){L=L=="id"?"en":"id";ls("lang",L);applyLang()};
+function eff(){var d=document.documentElement.dataset.theme;return d||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function setTh(m){document.documentElement.dataset.theme=m;ls("th",m);$("th").textContent=m=="dark"?"☀️":"🌙"}
+$("th").onclick=function(){setTh(eff()=="dark"?"light":"dark")};
+if(ls("th"))setTh(ls("th"));else $("th").textContent=eff()=="dark"?"☀️":"🌙";
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function enc(c){var x=((((c.n-4)*16+c.u)*4+c.w)*8+c.p)*3600+c.seed;return x.toString(36).toUpperCase().padStart(5,"0")}
-function esc(t){return t.replace(/[&<>"']/g,function(m){return"&#"+m.charCodeAt(0)+";"})}
-function b64(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function unb64(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return decodeURIComponent(escape(atob(t)))}
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
 function parse(s){s=s.trim();var i=s.indexOf("."),tail=i<0?"":s.slice(i+1);s=(i<0?s:s.slice(0,i)).toLowerCase();if(!/^[0-9a-z]{5}$/.test(s))return null;var x=parseInt(s,36),c={};
 c.seed=x%3600;x=Math.floor(x/3600);c.p=x%8;x=Math.floor(x/8);c.w=x%4;x=Math.floor(x/4);c.u=x%16;x=Math.floor(x/16);c.n=x+4;
-if(c.n>35||c.p>=P.length||c.u+c.w>c.n-2)return null;
+if(c.n>35||c.u+c.w>c.n-2)return null;
 if(i>=0){try{var q=unb64(tail).split("|");if(q.length!=2||!q[0]||!q[1])return null;c.words=q}catch(e){return null}}
 return c}
 function roles(c){var r=[],i;for(i=0;i<c.u;i++)r.push("u");for(i=0;i<c.w;i++)r.push("w");while(r.length<c.n)r.push("c");
-var f=rng(c.seed);for(i=r.length-1;i>0;i--){var j=Math.floor(f()*(i+1)),t=r[i];r[i]=r[j];r[j]=t}return r}
-function show(c,role){var pr=c.words||P[c.p],h=$("res");
-h.innerHTML=role=="w"?"<b>Kamu adalah Mr White</b>Kamu tidak punya kata.":"<div>Posisi kamu: <strong>"+(role=="u"?"Undercover":"Warga")+"</strong></div>Kata kamu<b>"+esc(role=="u"?pr[1]:pr[0])+"</b>";
-h.hidden=false;$("hold").hidden=true}
-var holding=false,cache={};
-function hide(){holding=false;$("res").hidden=true;$("hold").hidden=false}
+var f=rng(c.seed);for(i=r.length-1;i>0;i--){var j=Math.floor(f()*(i+1)),x=r[i];r[i]=r[j];r[j]=x}return r}
 function getCfg(code){code=code.trim();
 if(/^[0-9a-z]{4}$/i.test(code)){var id=code.toUpperCase();if(cache[id])return Promise.resolve(cache[id]);
 return fetch(DB+"/games/"+id+".json").then(function(r){return r.json()}).then(function(d){
@@ -76,42 +87,59 @@ if(!d||!(d.n>=4&&d.n<=35)||!Array.isArray(d.words)||d.words.length!=2)return nul
 var c={n:+d.n,u:+d.u,w:+d.w,seed:+d.seed,p:0,words:[String(d.words[0]),String(d.words[1])]};
 if(!(c.u>=0&&c.w>=0&&c.u+c.w<=c.n-2))return null;cache[id]=c;return c})}
 return Promise.resolve(parse(code))}
+function show(c,role){var pr=c.words||P[c.p],h=$("res");
+h.innerHTML=role=="w"?"<b>"+t("mrw")+"</b>"+t("noword"):"<div>"+t("pos")+"<strong>"+t(role=="u"?"und":"civ")+"</strong></div>"+t("yw")+"<b>"+esc(role=="u"?pr[1]:pr[0])+"</b>";
+h.hidden=false;$("hold").hidden=true}
+function hide(){holding=false;$("res").hidden=true;$("hold").hidden=false}
 function reveal(e){e.preventDefault();holding=true;var er=$("err"),s=K.indexOf($("seat").value.trim().toUpperCase())+1;er.textContent="";
-if(s<1){er.textContent="Kunci kartu tidak dikenal.";return}
+if(s<1){er.textContent=t("eKey");return}
 getCfg($("code").value).then(function(c){
-if(!c){er.textContent="Kode game tidak valid.";return}
-if(s>c.n){er.textContent="Kartu ini tidak dipakai di game ini.";return}
-if(holding)show(c,roles(c)[s-1])}).catch(function(){er.textContent="Gagal menghubungi server. Cek internet."})}
-var h=$("hold");h.addEventListener("pointerdown",reveal);
-["pointerup","pointerleave","pointercancel"].forEach(function(t){window.addEventListener(t,hide)});
-h.addEventListener("contextmenu",function(e){e.preventDefault()});
+if(!c){er.textContent=t("eCode");return}
+if(s>c.n){er.textContent=t("eUnused");return}
+if(holding)show(c,roles(c)[s-1])}).catch(function(){er.textContent=t("eNet")})}
+$("hold").addEventListener("pointerdown",reveal);
+["pointerup","pointerleave","pointercancel"].forEach(function(e){window.addEventListener(e,hide)});
+$("hold").addEventListener("contextmenu",function(e){e.preventDefault()});
+function stKey(){return"tk"+cur.code}
+function ld(){try{return JSON.parse(ls(stKey()))||{}}catch(x){return{}}}
+function renderTrack(){if(!cur)return;var c=cur.c,r=roles(c),s=ld(),o=s.o||[],nm=s.n||{},a={c:0,u:0,w:0},tot={c:0,u:0,w:0},h="",w=c.words||P[c.p];
+r.forEach(function(x,i){tot[x]++;var out=o.indexOf(i)>=0;if(!out)a[x]++;
+h+='<div class="tr'+(out?" out":"")+'"><b>'+K[i]+'</b><input data-nm="'+i+'" value="'+esc(nm[i]||"")+'" placeholder="'+t("name")+'"><span>'+(x=="w"?"Mr White":t(x=="u"?"und":"civ"))+'</span><button class="sec" data-t="'+i+'">'+t(out?"back":"out")+'</button></div>'});
+var st=s.g?"st_w":a.u+a.w==0?"st_c":a.u+a.w>=a.c?"st_i":"st_go";
+$("all").innerHTML="<div>"+t("words")+": "+esc(w[0])+" / "+esc(w[1])+"</div><div class='mut'>"+t("left")+": "+t("civ")+" "+a.c+"/"+tot.c+" · Undercover "+a.u+"/"+tot.u+" · Mr White "+a.w+"/"+tot.w+"</div>"
++(c.w>0?"<label><input type='checkbox' id='gg' style='width:auto'"+(s.g?" checked":"")+"> "+t("guess")+"</label>":"")
++"<div class='st'>"+t(st)+"</div>"+h+"<button id='rs' class='sec'>"+t("rs")+"</button><div class='mut'>"+t("rule")+"</div>"}
+function sv(s){ls(stKey(),JSON.stringify(s))}
+$("all").onclick=function(e){var b=e.target.closest("button");if(!b||!cur)return;
+if(b.dataset.t!=null){var s=ld(),o=s.o||[],i=+b.dataset.t,j=o.indexOf(i);if(j<0)o.push(i);else o.splice(j,1);s.o=o;sv(s)}else if(b.id=="rs")sv({});else return;renderTrack()};
+$("all").oninput=function(e){if(e.target.dataset.nm==null)return;var s=ld();s.n=s.n||{};s.n[e.target.dataset.nm]=e.target.value;sv(s)};
+$("all").onchange=function(e){if(e.target.id=="gg"){var s=ld();s.g=e.target.checked;sv(s);renderTrack()}};
+function renderGame(code){getCfg(code).then(function(c){if(!c)return;$("gc").textContent=code;$("out").hidden=false;cur={c:c,code:code};renderTrack();
+try{history.replaceState(null,"","#"+code)}catch(x){}
+$("code").value=code})}
 $("mk").onclick=function(){var n=+$("n").value,u=+$("u").value,w=+$("w").value,p=+sel.value,e=$("herr");e.textContent="";
-if(!(n>=4&&n<=35)||!(u>=0&&u<=15)||!(w>=0&&w<=3)||u+w>n-2){e.textContent="Syarat: pemain 4–35, undercover 0–15, Mr White 0–3, dan sisa warga minimal 2.";return}
+if(!(n>=4&&n<=35)||!(u>=0&&u<=15)||!(w>=0&&w<=3)||u+w>n-2){e.textContent=t("eRules");return}
 var words=null;
 if(sel.value==="custom"){var a=$("kw").value.trim(),b=$("ku").value.trim();
-if(!a||!b||a.toLowerCase()===b.toLowerCase()||/\|/.test(a+b)){e.textContent="Kata warga dan undercover harus terisi, berbeda, dan tanpa tanda |.";return}
+if(!a||!b||a.toLowerCase()===b.toLowerCase()||/\|/.test(a+b)){e.textContent=t("eWords");return}
 words=[a,b];p=0}else if(p<0)p=Math.floor(Math.random()*P.length);
 var c={n:n,u:u,w:w,p:p,seed:Math.floor(Math.random()*3600)},base={n:n,u:u,w:w,seed:c.seed,words:words||P[p],t:Date.now()},btn=$("mk");
 btn.disabled=true;
-function mkId(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",t="";for(var i=0;i<4;i++)t+=A[Math.floor(Math.random()*A.length)];return t}
+function mkId(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",x="";for(var i=0;i<4;i++)x+=A[Math.floor(Math.random()*A.length)];return x}
 function put(i){var id=mkId();return fetch(DB+"/games/"+id+".json",{method:"PUT",body:JSON.stringify(base)}).then(function(r){if(r.ok)return id;if(i<5)return put(i+1);throw 0})}
-put(0).catch(function(){e.textContent="Server tidak terjangkau atau Rules belum benar: memakai kode offline (lebih panjang).";return enc(c)+(words?"."+b64(words.join("|")):"")}).then(function(code){btn.disabled=false;try{localStorage.setItem("gc",code)}catch(x){}renderGame(code)})};
-function renderGame(code){getCfg(code).then(function(c){if(!c)return;$("gc").textContent=code;$("out").hidden=false;
-var w=c.words||P[c.p];
-$("all").innerHTML="Kata: "+esc(w[0])+" / "+esc(w[1])+"<br>"+roles(c).map(function(r,i){return"Kartu "+K[i]+": "+(r=="w"?"Mr White":r=="u"?"Undercover":"Warga")}).join("<br>");
-try{history.replaceState(null,"","#"+code)}catch(x){}
-$("code").value=code})}
-$("cl").onclick=function(){var l=location.origin+location.pathname+"#"+$("gc").textContent;try{navigator.clipboard.writeText(l)}catch(x){}$("cl").textContent="Tersalin";setTimeout(function(){$("cl").textContent="Salin link"},1500)};
+put(0).catch(function(){e.textContent=t("eOff");return enc(c)+(words?"."+b64(words.join("|")):"")}).then(function(code){btn.disabled=false;ls("gc",code);renderGame(code)})};
 sel.onchange=function(){$("cw").hidden=sel.value!=="custom"};
-$("cp").onclick=function(){try{navigator.clipboard.writeText($("gc").textContent)}catch(x){}$("cp").textContent="Tersalin";setTimeout(function(){$("cp").textContent="Salin kode"},1500)};
-var hs=location.hash.slice(1);if(hs)$("code").value=hs;
-var HASH="3335d911b7e48f606f2afd338f81a0e292494a4291090fa2dd3c2e2daf9e4867";
-function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
-function openHost(){$("hostwrap").hidden=false;$("hg").hidden=true;try{var g=localStorage.getItem("gc");if(g)renderGame(g)}catch(x){}}
-$("unlock").onclick=function(){var e=$("perr");e.textContent="";if(!window.crypto||!crypto.subtle){e.textContent="Browser tidak mendukung (butuh HTTPS).";return}
-sha($("pw").value.trim()).then(function(h){if(h===HASH){try{sessionStorage.setItem("hk","1")}catch(x){}openHost()}else e.textContent="Password salah."})};
-try{if(sessionStorage.getItem("hk")==="1")openHost()}catch(x){}
+function flash(id,k){$(id).textContent=t("cpd");setTimeout(function(){$(id).textContent=t(k)},1500)}
+$("cp").onclick=function(){try{navigator.clipboard.writeText($("gc").textContent)}catch(x){}flash("cp","cpc")};
+$("cl").onclick=function(){try{navigator.clipboard.writeText(location.origin+location.pathname+"#"+$("gc").textContent)}catch(x){}flash("cl","cpl")};
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+function openHost(){$("hostwrap").hidden=false;$("hg").hidden=true;var g=ls("gc");if(g)renderGame(g)}
+$("unlock").onclick=function(){var e=$("perr");e.textContent="";if(!window.crypto||!crypto.subtle){e.textContent=t("eHttps");return}
+sha($("pw").value.trim()).then(function(h){if(h===HASH){try{sessionStorage.setItem("hk","1")}catch(x){}openHost()}else e.textContent=t("ePw")})};
 $("exit").onclick=function(){try{sessionStorage.removeItem("hk")}catch(x){}
-$("hostwrap").hidden=true;$("out").hidden=true;$("all").innerHTML="";$("gc").textContent="";
+$("hostwrap").hidden=true;$("out").hidden=true;$("all").innerHTML="";$("gc").textContent="";cur=null;
 $("pw").value="";$("perr").textContent="";$("hg").hidden=false;$("hg").open=false;window.scrollTo(0,0)};
+try{if(sessionStorage.getItem("hk")==="1")openHost()}catch(x){}
+var hs=location.hash.slice(1);if(hs)$("code").value=hs;
+applyLang();
 </script></body></html>
