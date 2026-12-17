@@ -93,7 +93,7 @@ var c={n:+d.n,u:+d.u,w:+d.w,seed:+d.seed,p:0,words:[String(d.words[0]),String(d.
 if(!(c.u>=0&&c.w>=0&&c.u+c.w<=c.n-2))return null;cache[id]=c;return c})}
 return Promise.resolve(parse(code))}
 function show(c,role){var pr=c.words||P[c.p],h=$("res");
-h.innerHTML=role=="w"?"<b>"+t("mrw")+"</b>"+t("noword"):"<div>"+t("pos")+"<strong>"+t(role=="u"?"und":"civ")+"</strong></div>"+t("yw")+"<b>"+esc(role=="u"?pr[1]:pr[0])+"</b>";
+h.innerHTML=role=="w"?"<b>"+t("mrw")+"</b>"+t("noword"):t("yw")+"<b>"+esc(role=="u"?pr[1]:pr[0])+"</b>";
 h.hidden=false;$("hold").hidden=true}
 function hide(){holding=false;$("res").hidden=true;$("hold").hidden=false}
 function reveal(e){e.preventDefault();holding=true;var er=$("err"),s=K.indexOf($("seat").value.trim().toUpperCase())+1;er.textContent="";
